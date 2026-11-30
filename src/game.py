@@ -38,3 +38,36 @@ class GuessNumberGame:
             
             if result == WIN:
                 return
+import sys
+import pygame
+from src.config import SCREEN_WIDTH, SCREEN_HEIGHT, FPS
+
+class Game:
+    def __init__(self):
+        pygame.init()
+        self.screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+        pygame.display.set_caption("Practice 3 — Window")
+        self.clock = pygame.time.Clock()
+        self.running = True
+
+    def handle_events(self):
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                self.running = False
+
+    def update(self):
+        pass
+
+    def render(self):
+        self.screen.fill((25, 25, 30))
+        pygame.display.flip()
+
+    def run(self):
+        while self.running:
+            self.handle_events()
+            self.update()
+            self.render()
+            self.clock.tick(FPS)
+
+        pygame.quit()
+        sys.exit()
