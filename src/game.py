@@ -41,14 +41,18 @@ class GuessNumberGame:
 import sys
 import pygame
 from src.config import SCREEN_WIDTH, SCREEN_HEIGHT, FPS
+from src.food import generate_random_food_position
 
 class Game:
     def __init__(self):
         pygame.init()
         self.screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
-        pygame.display.set_caption("Practice 3 — Window")
+        pygame.display.set_caption("Snake - Random Food Generator")
         self.clock = pygame.time.Clock()
         self.running = True
+
+        self.food_pos = generate_random_food_position()
+        print(f"Сгенерированные координаты еды:{self.food_pos}")
 
     def handle_events(self):
         for event in pygame.event.get():
