@@ -40,7 +40,7 @@ class GuessNumberGame:
                 return
 import sys
 import pygame
-from src.config import SCREEN_WIDTH, SCREEN_HEIGHT, FPS
+from src.config import SCREEN_WIDTH, SCREEN_HEIGHT,CELL_SIZE,FOOD_COLOR, FPS
 from src.food import generate_random_food_position
 
 class Game:
@@ -64,6 +64,7 @@ class Game:
 
     def render(self):
         self.screen.fill((25, 25, 30))
+        pygame.draw.rect(self.screen,FOOD_COLOR,(self.food_pos[0], self.food_pos[1], CELL_SIZE, CELL_SIZE))
         pygame.display.flip()
 
     def run(self):
